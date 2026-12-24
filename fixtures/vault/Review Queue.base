@@ -1,0 +1,16 @@
+filters:
+  or:
+    - and:
+        - file.inFolder("10-YouTube")
+        - type == "youtube-video"
+    - and:
+        - file.inFolder("30-Repos")
+        - type == "repo-draft"
+        - '!file.path.contains("/_drafts/rejected/")'
+views:
+  - type: exodia-review-queue
+    name: Queue
+  - type: table
+    name: Table
+    filters: review != "reviewed"
+    order: [file.name, type, status, summarize, summary_status, audio, check_captions, review]

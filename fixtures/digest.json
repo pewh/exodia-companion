@@ -1,0 +1,37 @@
+[
+  {
+    "name": "plain note",
+    "text": "---\ntype: repo-draft\nstatus: draft\n---\n# Draft\n\nHello\n",
+    "sha256": "60662dca112d11fc4575802282d4c5a7d2e782b996ea4a19acbd44a63f2b2863"
+  },
+  {
+    "name": "CRLF line endings",
+    "text": "---\r\ntype: repo-draft\r\nstatus: draft\r\n---\r\n# Draft\r\n\r\nHello\r\n",
+    "sha256": "60662dca112d11fc4575802282d4c5a7d2e782b996ea4a19acbd44a63f2b2863"
+  },
+  {
+    "name": "extra blank lines around the body",
+    "text": "---\ntype: repo-draft\nstatus: draft\n---\n\n\n \t\n# Draft\n\nHello\n\n\n",
+    "sha256": "60662dca112d11fc4575802282d4c5a7d2e782b996ea4a19acbd44a63f2b2863"
+  },
+  {
+    "name": "no frontmatter",
+    "text": "# Draft\n\nHello\n",
+    "sha256": "60662dca112d11fc4575802282d4c5a7d2e782b996ea4a19acbd44a63f2b2863"
+  },
+  {
+    "name": "Indonesian text with an emoji",
+    "text": "---\ntype: repo-draft\nstatus: draft\n---\nHalo, ini catatan percobaan 🚀\n",
+    "sha256": "f2203579b4690fec1959c107963653bc2359bbd0d27a91b1ca662edf5f475fbd"
+  },
+  {
+    "name": "a rule inside the body",
+    "text": "---\ntype: repo-draft\nstatus: draft\n---\nOne\n\n---\n\nTwo\n",
+    "sha256": "b21541d32a9ac6f27e8197a12011e953e93b13e8119d855fc99cbad49337e260"
+  },
+  {
+    "name": "non-breaking space at the end is kept",
+    "text": "---\ntype: repo-draft\nstatus: draft\n---\nHello \n",
+    "sha256": "1edb2c7dd30e16f5d5d7ed1e6c41b501dee1d9702a5052d63209aeffa1de4634"
+  }
+]

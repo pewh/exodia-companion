@@ -1,0 +1,9 @@
+{
+  "id": "exodia-companion",
+  "name": "Exodia Companion",
+  "version": "0.1.0",
+  "minAppVersion": "1.11.4",
+  "description": "Review new videos, summaries and repo drafts from one queue.",
+  "author": "Exodia",
+  "isDesktopOnly": false
+}
