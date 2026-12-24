@@ -2,7 +2,31 @@
 
 An Obsidian plugin with one review queue for new videos, finished summaries and repo drafts. It works on desktop and mobile.
 
-It adds a **Queue** view to Obsidian Bases. The view reads and changes note properties only. It does not fetch or summarize videos itself: other tools do that and write the notes. The only thing it loads from the network is each video's thumbnail, from YouTube's image server (`i.ytimg.com`).
+It adds a **Queue** view to Obsidian Bases. The view reads and changes note properties only. It does not fetch or summarize videos itself: other tools do that and write the notes. It starts no program, unless you set one up for the button described below. The only thing it loads from the network is each video's thumbnail, from YouTube's image server (`i.ytimg.com`).
+
+## Clickable blocks in notes
+
+Three code blocks turn YAML into something to click through. They need nothing else in the note.
+
+| Block | Shows |
+|---|---|
+| `repo-steps` | Named steps, one open at a time |
+| `repo-map` | Parts in layers. Tap one to see what it does, what it uses and what uses it |
+| `repo-cards` | Words with meanings, and a filter |
+
+`fixtures/vault/30-Repos/tea-shop.md` has an example of each. A block with a mistake shows its text and what is wrong.
+
+## A button that updates notes
+
+The block `repo-update` draws a button, on desktop only. It is for notes that a program of yours writes.
+
+````markdown
+```repo-update
+repo: tea-shop
+```
+````
+
+The button is off until you enter the full path of that program under **Settings → Exodia Companion → Updater**. A click then runs `<program> update tea-shop --fetch` with your rights, without a shell, and shows the lines that it prints. A note can only choose the name after `update`, and only letters, digits, `.`, `_` and `-` are allowed in it. The program should refuse names that it does not know.
 
 ## Install
 

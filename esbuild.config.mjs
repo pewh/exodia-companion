@@ -2,7 +2,7 @@ import { readdir, readFile } from "node:fs/promises";
 import esbuild from "esbuild";
 
 const common = { bundle: true, target: "es2021", logLevel: "warning" };
-await esbuild.build({ ...common, format: "cjs", entryPoints: ["src/main.ts"], outfile: "main.js", external: ["obsidian"] });
+await esbuild.build({ ...common, format: "cjs", entryPoints: ["src/main.ts"], outfile: "main.js", external: ["obsidian", "child_process"] });
 
 // `npm run build -- --harness` also builds the browser test page.
 if (process.argv.includes("--harness")) {
@@ -15,3 +15,7 @@ if (process.argv.includes("--harness")) {
   await esbuild.build({ ...common, format: "iife", entryPoints: ["harness/harness.ts"], outfile: "harness/bundle.js",
     alias: { obsidian: "./harness/obsidian-mock.ts" }, define: { VAULT: JSON.stringify(vault) } });
 }
+
+// `npm run build -- --standalone` builds the blocks for a page outside Obsidian.
+if (process.argv.includes("--standalone"))
+  await esbuild.build({ ...common, minify: true, format: "iife", entryPoints: ["src/blocks/standalone.ts"], outfile: "dist/blocks.js" });

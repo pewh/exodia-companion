@@ -1,4 +1,6 @@
 // Minimal stand-in for Obsidian, for looking at the screens in a browser. Test use only.
+import { parse } from "yaml";
+export const parseYaml = (s: string) => parse(s);
 const P = HTMLElement.prototype as any;
 P.createEl = function (tag: string, o: any = {}) {
   const e: any = document.createElement(tag);
@@ -18,9 +20,12 @@ const F = DocumentFragment.prototype as any; F.createEl = P.createEl; F.createSp
 export class Component { private c: (() => void)[] = []; register(f: () => void) { this.c.push(f); } registerInterval(n: number) { this.register(() => clearInterval(n)); } registerEvent() {} addChild(c: any) { return c; } removeChild(c: any) { c.unload(); } onload() {} unload() { this.c.forEach((f) => f()); } }
 export class QueryController extends Component {}
 export class BasesView extends Component { app: any; data: any; constructor(c: any) { super(); this.app = c.app; } }
-export class Plugin extends Component {}
+export class Plugin extends Component { registerMarkdownCodeBlockProcessor() {} addSettingTab() {} async loadData() { return null; } async saveData() {} }
+export class MarkdownRenderChild extends Component { constructor(public containerEl: HTMLElement) { super(); } }
+export class PluginSettingTab { containerEl = document.createElement("div"); }
+export class Setting {}
 export class Notice { el = document.createElement("div"); constructor(t: any, ms = 2500) { this.el.className = "notice"; this.el.append(t); (window as any).notices.push(this.el.textContent); document.body.appendChild(this.el); setTimeout(() => this.hide(), ms); } hide() { this.el.remove(); } }
-export const Platform = { isAndroidApp: false, isIosApp: false };
+export const Platform = { isDesktopApp: true, isAndroidApp: false, isIosApp: false };
 const ICON: any = { play: "M7 4l13 8-13 8z", pause: "M7 4h3v16H7zM14 4h3v16h-3z", "chevron-left": "M15 5l-7 7 7 7", "chevron-right": "M9 5l7 7-7 7" };
 export function setIcon(e: HTMLElement, n: string) { e.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="${n[0] === "p" ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="${ICON[n]}"/></svg>`; }
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/`([^`]+)`/g, "<code>$1</code>");

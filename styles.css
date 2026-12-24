@@ -66,3 +66,49 @@
 .exq-toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 10px; font-size: var(--font-ui-small, 13px); color: var(--text-muted); }
 .notice .exq-undo { margin-left: 12px; }
 @media (pointer: coarse) { .notice .exq-undo { min-height: 44px; min-width: 64px; } }
+
+/* Clickable blocks in notes (src/blocks). They also run outside Obsidian, so only use variables that have a fallback or are set there too. */
+.exr { margin: 4px 0; padding: 14px 16px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 8px); background: var(--background-primary); color: var(--text-normal); font-size: var(--font-ui-medium, 15px); line-height: 1.5; }
+.exr button { height: auto; min-height: 36px; margin: 0; font-family: inherit; white-space: normal; cursor: pointer; }
+.exr button:disabled { opacity: 0.5; cursor: default; }
+.exr button:focus-visible, .exr-panel:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+.exr-title { margin-bottom: 10px; font-weight: var(--font-semibold, 600); }
+.exr-steps { display: flex; gap: 8px; padding: 3px; overflow-x: auto; }
+.exr button.exr-step { display: flex; flex: 1 0 auto; align-items: center; justify-content: flex-start; gap: 8px; max-width: 220px; padding: 6px 12px 6px 8px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 8px); background: none; box-shadow: none; color: var(--text-muted); text-align: left; }
+.exr button.exr-step[aria-selected="true"] { border-color: var(--interactive-accent); background: var(--background-secondary); color: var(--text-normal); font-weight: var(--font-medium, 500); }
+.exr-number { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--background-secondary); font-size: var(--font-ui-small, 13px); line-height: 24px; text-align: center; font-variant-numeric: tabular-nums; }
+.exr-step[aria-selected="true"] .exr-number { background: var(--interactive-accent); color: var(--text-on-accent, #fff); }
+.exr-panel { min-height: 96px; margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-s, 4px); background: var(--background-secondary); }
+.exr-text { overflow-wrap: anywhere; }
+.exr-path { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.exr-path code { min-width: 0; padding: 0; background: none; color: var(--text-muted); font-size: var(--font-ui-small, 13px); overflow-wrap: anywhere; }
+.exr button.exr-copy { min-height: 30px; padding: 2px 10px; font-size: var(--font-ui-small, 13px); }
+.exr [hidden] { display: none !important; }
+.exr-layer { margin-top: 10px; }
+.exr-layer-name { margin-bottom: 4px; color: var(--text-muted); font-size: var(--font-ui-small, 13px); }
+.exr-parts { display: flex; flex-wrap: wrap; gap: 8px; }
+.exr button.exr-part { flex: 0 1 auto; padding: 6px 14px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 8px); background: none; box-shadow: none; color: var(--text-normal); }
+.exr button.exr-part.is-near { border-style: dashed; border-color: var(--interactive-accent); }
+.exr button.exr-part.is-open { border-color: var(--interactive-accent); background: var(--interactive-accent); color: var(--text-on-accent, #fff); }
+.exr-panel .exr-title { margin-bottom: 4px; }
+.exr-hint, .exr-label, .exr-none { color: var(--text-muted); }
+.exr-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin-top: 8px; font-size: var(--font-ui-small, 13px); }
+.exr-label { min-width: 52px; }
+.exr button.exr-link { min-height: 30px; padding: 2px 10px; font-size: inherit; }
+.exr input.exr-find { width: 100%; height: 40px; margin: 0 0 10px; padding: 0 12px; border: 1px solid var(--background-modifier-border); border-radius: var(--radius-s, 4px); background: var(--background-primary); color: var(--text-normal); font: inherit; }
+.exr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); align-items: start; gap: 8px; }
+.exr-card { padding: 10px 12px; border-radius: var(--radius-s, 4px); background: var(--background-secondary); overflow-wrap: anywhere; }
+.exr-word { font-weight: var(--font-semibold, 600); }
+.exr button.exr-word { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 30px; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; font-size: inherit; text-align: left; }
+.exr button.exr-word::after { content: "+"; color: var(--text-muted); font-weight: 400; }
+.exr button.exr-word[aria-expanded="true"]::after { content: "\2212"; }
+.exr-more { margin-top: 6px; color: var(--text-muted); }
+.exr button.exr-run { padding: 6px 16px; border: 0; background: var(--interactive-accent); color: var(--text-on-accent, #fff); font-size: inherit; font-weight: var(--font-medium, 500); }
+.exr button.exr-run[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+.exr-status:not(:empty) { margin-top: 10px; overflow-wrap: anywhere; }
+.exr-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.exr-foot button { min-width: 88px; }
+.exr-count { color: var(--text-muted); font-size: var(--font-ui-small, 13px); font-variant-numeric: tabular-nums; }
+.exr-why { color: var(--text-warning, var(--text-accent)); }
+.exr-broken pre { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (pointer: coarse) { .exr button, .exr button.exr-copy, .exr button.exr-link, .exr button.exr-word { min-height: 44px; } .exr input.exr-find { height: 44px; font-size: 16px; } }
