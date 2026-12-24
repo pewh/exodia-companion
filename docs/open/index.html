@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Open in Obsidian</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: center; gap: 1rem; padding: 1.5rem; box-sizing: border-box; font: 1rem/1.5 system-ui, sans-serif; text-align: center; }
+  p { margin: 0; max-width: 24rem; }
+  a { padding: .8rem 1.6rem; border-radius: .6rem; background: #6d3fd4; color: #fff; font-weight: 600; text-decoration: none; }
+  a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<!-- Apps such as Telegram do not allow obsidian:// links, so they link here instead.
+     The vault and note name come after the # in the address. Browsers never send that part to a server. -->
+<p id="text"></p>
+<a id="open" hidden>Open in Obsidian</a>
+<script>
+  const wanted = new URLSearchParams(location.hash.slice(1));
+  const vault = wanted.get("vault"), file = wanted.get("file");
+  const text = document.getElementById("text"), link = document.getElementById("open");
+  if (vault && file) {
+    link.href = `obsidian://open?vault=${encodeURIComponent(vault)}&file=${encodeURIComponent(file)}`;
+    link.hidden = false;
+    text.textContent = "Opening Obsidian. If nothing happens, tap the button.";
+    location.href = link.href;
+  } else {
+    text.textContent = "This link is incomplete, so there is no note to open.";
+  }
+</script>
+</body>
+</html>
