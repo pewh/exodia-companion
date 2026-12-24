@@ -177,3 +177,28 @@ describe("keeping your place", () => {
     expect(q.$(".exq-tab[aria-selected=true]")!.textContent).toContain("New");
   });
 });
+
+describe("thumbnail and length", () => {
+  const src = (q: ReturnType<typeof setup>, t: string) => q.row(t)!.querySelector("img")?.getAttribute("src");
+  test("a video shows both, and a draft shows no picture", () => {
+    const q = setup([V("clip", "20", { video_id: "7S6MZ_kKdJ4", duration: "2h 16m" }), D("plan", "19")], DESKTOP);
+    expect(src(q, "clip")).toBe("https://i.ytimg.com/vi/7S6MZ_kKdJ4/mqdefault.jpg");
+    expect(q.row("clip")!.querySelector(".exq-thumb")!.textContent).toBe("2h 16m");
+    expect(q.row("plan")!.querySelector(".exq-thumb")).toBeNull();
+  });
+  test("the length is also shown while reading on a phone", async () => {
+    const q = setup([V("clip", "20", { ...done, duration: "12m" })], PHONE);
+    q.tab(1); await q.wait(600);
+    expect(q.$(".exq-pane .exq-sub")!.textContent).toContain("12m");
+  });
+  test("a picture that cannot load leaves its space and the length", () => {
+    const q = setup([V("clip", "20", { video_id: "7S6MZ_kKdJ4", duration: "12m" })], PHONE);
+    q.row("clip")!.querySelector("img")!.dispatchEvent(new Event("error"));
+    expect(q.row("clip")!.querySelector("img")).toBeNull();
+    expect(q.row("clip")!.querySelector(".exq-thumb")!.textContent).toBe("12m");
+  });
+  test("an odd video ID is not put in an address", () => {
+    const q = setup([V("clip", "20", { video_id: "../x?y=1234" })], PHONE);
+    expect(src(q, "clip")).toBeUndefined();
+  });
+});

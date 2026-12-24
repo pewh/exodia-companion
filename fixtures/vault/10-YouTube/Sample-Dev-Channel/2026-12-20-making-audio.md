@@ -5,6 +5,7 @@ title: "Reading flame graphs"
 channel: "Sample Dev Channel"
 url: "https://www.youtube.com/watch?v=sample-making-audio"
 published: "2026-12-20T10:00:00Z"
+duration: "2h 16m"
 status: "transcript-ready"
 summarize: false
 summary_status: "done"

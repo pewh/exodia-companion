@@ -10,9 +10,9 @@ export interface ReaderHost {
   open(item: QueueItem): void;
 }
 
-/** Adds the title line's channel, date and state. */
-export function drawSubtitle(parent: HTMLElement, item: QueueItem): void {
-  const sub = parent.createDiv({ cls: "exq-sub", text: subtitle(item) });
+/** Adds the title line's channel, date and state. `length` is for places without the thumbnail, which shows it too. */
+export function drawSubtitle(parent: HTMLElement, item: QueueItem, length = ""): void {
+  const sub = parent.createDiv({ cls: "exq-sub", text: [subtitle(item), length].filter(Boolean).join(" · ") });
   const [label, tone] = stateLabel(item);
   if (label) sub.createSpan({ cls: `exq-label ${tone}`, text: label });
 }
@@ -189,7 +189,7 @@ export class Reader {
   private drawHead(item: QueueItem): void {
     this.head.empty();
     this.head.createEl("h2", { cls: "exq-h", text: item.title });
-    drawSubtitle(this.head, item);
+    drawSubtitle(this.head, item, item.length);
     const lines = notesFor(item);
     if (this.draftChanged) lines.unshift("This draft changed while it was open. Review it again.");
     for (const line of lines) this.head.createDiv({ cls: "exq-note", text: line });

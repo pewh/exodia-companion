@@ -8,7 +8,7 @@ export interface Note { path: string; fm: Record<string, unknown> }
 export interface QueueItem {
   path: string; kind: "video" | "draft"; section: Section; state: StateId; actions: ActionId[];
   title: string; subtitle: string; error?: string; since?: number; stuck: boolean;
-  sortTime: number; repoId?: string; blockedBy?: string; replacesOlder?: boolean;
+  videoId?: string; length?: string; sortTime: number; repoId?: string; blockedBy?: string; replacesOlder?: boolean;
 }
 
 const STUCK_AFTER = 3_600_000;
@@ -43,7 +43,8 @@ const isStuck = (since: number | null, now: number) => since === null || now - s
 function classifyVideo({ path, fm }: Note, now: number): QueueItem | null {
   const item = (section: Section, state: StateId, actions: ActionId[], extra: Partial<QueueItem> = {}): QueueItem => ({
     path, kind: "video", section, state, actions, stuck: false,
-    title: text(fm.title) || nameOf(path), subtitle: text(fm.channel), sortTime: parseTime(fm.published) ?? 0, ...extra,
+    title: text(fm.title) || nameOf(path), subtitle: text(fm.channel), sortTime: parseTime(fm.published) ?? 0,
+    videoId: text(fm.video_id) || undefined, length: text(fm.duration) || undefined, ...extra,
   });
   const error = text(fm.queue_error) || undefined;
   const queued = parseTime(fm.queued_at);

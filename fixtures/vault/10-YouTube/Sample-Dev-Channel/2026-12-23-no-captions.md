@@ -5,6 +5,7 @@ title: "Live Q&A: building small tools"
 channel: "Sample Dev Channel"
 url: "https://www.youtube.com/watch?v=sample-no-captions"
 published: "2026-12-23T10:00:00Z"
+duration: "9m"
 status: "no-transcript"
 summarize: false
 summary_status: "none"

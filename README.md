@@ -2,7 +2,7 @@
 
 An Obsidian plugin with one review queue for new videos, finished summaries and repo drafts. It works on desktop and mobile.
 
-It adds a **Queue** view to Obsidian Bases. The view reads and changes note properties only. It sends nothing over the network and does not fetch or summarize videos itself: other tools do that and write the notes.
+It adds a **Queue** view to Obsidian Bases. The view reads and changes note properties only. It does not fetch or summarize videos itself: other tools do that and write the notes. The only thing it loads from the network is each video's thumbnail, from YouTube's image server (`i.ytimg.com`).
 
 ## Install
 

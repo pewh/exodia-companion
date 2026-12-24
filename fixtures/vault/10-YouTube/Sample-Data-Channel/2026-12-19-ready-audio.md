@@ -5,6 +5,7 @@ title: "How SQLite handles writes"
 channel: "Sample Data Channel"
 url: "https://www.youtube.com/watch?v=sample-ready-audio"
 published: "2026-12-19T10:00:00Z"
+duration: "38m"
 status: "transcript-ready"
 summarize: false
 summary_status: "done"

@@ -5,6 +5,7 @@ title: "Async Rust in practice"
 channel: "Sample Dev Channel"
 url: "https://www.youtube.com/watch?v=sample-summarizing"
 published: "2026-12-21T10:00:00Z"
+duration: "38m"
 status: "transcript-ready"
 summarize: true
 summary_status: "none"

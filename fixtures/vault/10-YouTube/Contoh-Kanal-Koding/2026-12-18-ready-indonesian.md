@@ -5,6 +5,7 @@ title: "Git branch untuk pemula"
 channel: "Contoh Kanal Koding"
 url: "https://www.youtube.com/watch?v=sample-ready-indonesian"
 published: "2026-12-18T10:00:00Z"
+duration: "12m"
 status: "transcript-ready"
 summarize: false
 summary_status: "done"

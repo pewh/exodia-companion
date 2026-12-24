@@ -30,6 +30,10 @@ const when = (t: number) => (new Date(t).toDateString() === new Date().toDateStr
 
 export const subtitle = (item: QueueItem) => [item.subtitle, item.sortTime ? day(item.sortTime) : ""].filter(Boolean).join(" · ");
 
+/** YouTube's own small picture of the video. Only a real video ID may end up in the address. */
+export const thumbnail = (item: QueueItem) =>
+  item.videoId && /^[\w-]{11}$/.test(item.videoId) ? `https://i.ytimg.com/vi/${item.videoId}/mqdefault.jpg` : null;
+
 /** Extra lines under the title: timing, errors and draft warnings. */
 export function notesFor(item: QueueItem): string[] {
   const out: string[] = [];

@@ -1,5 +1,5 @@
 import { type App, BasesView, Notice, type QueryController, setIcon, TFile } from "obsidian";
-import { EMPTY, notesFor, SECTION_NAME, SECTIONS } from "./labels";
+import { EMPTY, notesFor, SECTION_NAME, SECTIONS, thumbnail } from "./labels";
 import { Performer } from "./perform";
 import { Player } from "./player";
 import { buildQueue, type Queue } from "./queue";
@@ -273,9 +273,11 @@ export class ReviewQueueView extends BasesView {
     row.toggleClass("is-active", active);
     const main = row.createEl("button", { cls: "exq-main" });
     if (active) main.setAttribute("aria-current", "true");
-    main.createDiv({ cls: "exq-title", text: item.title });
-    drawSubtitle(main, item);
-    if (item.section !== "ready") for (const line of notesFor(item)) main.createDiv({ cls: "exq-line", text: line });
+    if (item.kind === "video") this.drawThumbnail(main, item);
+    const about = main.createDiv({ cls: "exq-about" });
+    about.createDiv({ cls: "exq-title", text: item.title });
+    drawSubtitle(about, item);
+    if (item.section !== "ready") for (const line of notesFor(item)) about.createDiv({ cls: "exq-line", text: line });
     main.onclick = () => {
       if (!this.wide) return this.open(item);
       this.select(item.path);
@@ -284,6 +286,16 @@ export class ReviewQueueView extends BasesView {
     if (item.section !== "ready" && item.actions.length) {
       drawActions(row.createDiv({ cls: "exq-actions" }), item, (a) => this.act(item, a), false);
     }
+  }
+
+  /** Without a connection the picture is left out and its space stays, so the rows keep their shape. */
+  private drawThumbnail(parent: HTMLElement, item: QueueItem): void {
+    const box = parent.createDiv({ cls: "exq-thumb" }), src = thumbnail(item);
+    if (src) {
+      const img = box.createEl("img", { attr: { alt: "", loading: "lazy", referrerpolicy: "no-referrer", src } });
+      img.onerror = () => img.remove();
+    }
+    if (item.length) box.createSpan({ cls: "exq-length", text: item.length });
   }
 
   private drawSkippedToggle(): void {

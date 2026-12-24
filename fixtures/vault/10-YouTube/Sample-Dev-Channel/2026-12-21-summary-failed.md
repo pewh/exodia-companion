@@ -5,6 +5,7 @@ title: "Profiling a slow API"
 channel: "Sample Dev Channel"
 url: "https://www.youtube.com/watch?v=sample-summary-failed"
 published: "2026-12-21T10:00:00Z"
+duration: "1h 5m"
 status: "transcript-ready"
 summarize: false
 summary_status: "failed"

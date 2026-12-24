@@ -5,6 +5,7 @@ title: "Caching without surprises"
 channel: "Sample Dev Channel"
 url: "https://www.youtube.com/watch?v=sample-ready-audio-missing"
 published: "2026-12-17T10:00:00Z"
+duration: "12m"
 status: "transcript-ready"
 summarize: false
 summary_status: "done"

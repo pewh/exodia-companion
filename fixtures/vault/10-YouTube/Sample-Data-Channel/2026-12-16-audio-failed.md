@@ -5,6 +5,7 @@ title: "Choosing a queue"
 channel: "Sample Data Channel"
 url: "https://www.youtube.com/watch?v=sample-audio-failed"
 published: "2026-12-16T10:00:00Z"
+duration: "45s"
 status: "transcript-ready"
 summarize: false
 summary_status: "done"
