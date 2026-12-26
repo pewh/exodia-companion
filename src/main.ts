@@ -21,7 +21,11 @@ export default class ExodiaCompanion extends Plugin {
       name: "Review queue", icon: "inbox", factory: (controller, el) => new ReviewQueueView(this.app, controller, el),
     });
     if (!registered) new Notice("Turn on the Bases core plugin to use the review queue.");
-    for (const kind of KINDS) this.registerMarkdownCodeBlockProcessor(kind, (source, el) => drawBlock(kind, el, source, parseYaml));
+    for (const kind of KINDS) this.registerMarkdownCodeBlockProcessor(kind, (source, el, ctx) => {
+      const child = new MarkdownRenderChild(el);
+      child.register(drawBlock(kind, el, source, parseYaml, ctx.sourcePath));
+      ctx.addChild(child);
+    });
     this.registerMarkdownCodeBlockProcessor("repo-update", (source, el, ctx) => {
       try {
         const child = new MarkdownRenderChild(el);

@@ -1,5 +1,5 @@
 /** The blocks a note can hold, and the checks that turn a block's YAML into them. */
-export type BlockKind = "repo-steps" | "repo-map" | "repo-cards";
+export type BlockKind = "repo-steps" | "repo-map" | "repo-cards" | "repo-board" | "repo-change";
 
 export interface Step { name: string; text: string; file?: string }
 export interface Steps { title: string; steps: Step[] }

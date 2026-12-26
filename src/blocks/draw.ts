@@ -1,31 +1,45 @@
+import { drawBoard } from "./board/draw-board";
 import { drawCards } from "./cards";
+import { drawChange } from "./change";
 import { type BlockKind, readCards, readMap, readSteps } from "./data";
 import { add } from "./dom";
 import { drawMap } from "./map";
 import { drawSteps } from "./steps";
 
-const DRAW: Record<BlockKind, (parent: HTMLElement, data: unknown) => void> = {
+const DRAW: Record<BlockKind, (parent: HTMLElement, data: unknown, page: string, fail: (why: unknown) => void) => void | (() => void)> = {
   "repo-steps": (parent, data) => drawSteps(parent, readSteps(data)),
   "repo-map": (parent, data) => drawMap(parent, readMap(data)),
   "repo-cards": (parent, data) => drawCards(parent, readCards(data)),
+  "repo-board": drawBoard,
+  "repo-change": drawChange,
 };
 export const KINDS = Object.keys(DRAW) as BlockKind[];
 
-/** Draws a block, or its text with the reason it cannot be drawn. Never throws, so the rest of the note still shows. */
-export function drawBlock(kind: BlockKind, parent: HTMLElement, source: string, parse: (s: string) => unknown): void {
+/** Draws a block, or its text with the reason it cannot be drawn. Never throws, so the rest of the note still shows.
+ * `page` is the path of the note. The returned function forgets the block, for when it goes off the screen. */
+export function drawBlock(kind: BlockKind, parent: HTMLElement, source: string, parse: (s: string) => unknown, page = ""): () => void {
+  const nothing = () => {};
   let data: unknown;
   try {
     data = parse(source);
   } catch (e) {
-    return broken(parent, source, `This block could not be read: ${firstLine(e)}`);
+    broken(parent, source, `This block could not be read: ${firstLine(e)}`);
+    return nothing;
   }
   const draw = Object.hasOwn(DRAW, kind) ? DRAW[kind] : undefined;
-  if (!draw) return broken(parent, source, `Unknown block "${kind}"`);
-  try {
-    draw(parent, data);
-  } catch (e) {
+  if (!draw) {
+    broken(parent, source, `Unknown block "${kind}"`);
+    return nothing;
+  }
+  const fail = (e: unknown) => {
     parent.replaceChildren();
     broken(parent, source, firstLine(e));
+  };
+  try {
+    return draw(parent, data, page, fail) || nothing;
+  } catch (e) {
+    fail(e);
+    return nothing;
   }
 }
 

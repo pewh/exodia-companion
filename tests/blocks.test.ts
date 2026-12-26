@@ -123,14 +123,14 @@ describe("a block in a note", () => {
       expect(el.querySelector("pre")!.textContent).toBe(source);
     });
   test("the plugin registers it", async () => {
-    const plugin = new (ExodiaCompanion as any)(), blocks = new Map<string, (s: string, el: HTMLElement) => void>();
+    const plugin = new (ExodiaCompanion as any)(), blocks = new Map<string, (s: string, el: HTMLElement, ctx: object) => void>();
     plugin.registerBasesView = () => true;
     plugin.addCommand = () => {};
     plugin.registerMarkdownCodeBlockProcessor = (name: string, draw: any) => blocks.set(name, draw);
     await plugin.onload();
     const el = box();
-    expect([...blocks.keys()]).toEqual(["repo-steps", "repo-map", "repo-cards", "repo-update"]);
-    blocks.get("repo-steps")!("title: t\nsteps:\n  - {name: a, text: b}", el);
+    expect([...blocks.keys()]).toEqual(["repo-steps", "repo-map", "repo-cards", "repo-board", "repo-change", "repo-update"]);
+    blocks.get("repo-steps")!("title: t\nsteps:\n  - {name: a, text: b}", el, { sourcePath: "a.md", addChild() {} });
     expect(panel(el)).toContain("b");
   });
 });
