@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import { drawUpdate, type Outcome, readRepo, Updates } from "../src/update";
 import { outcome, runProgram } from "../src/program";
 import ExodiaCompanion from "../src/main";
+import { emptyApp } from "./helpers";
 
 const box = () => document.body.appendChild(document.createElement("div"));
 const button = (el: HTMLElement) => el.querySelector("button")!;
@@ -85,7 +86,7 @@ describe("the program", () => {
 
 test("the plugin draws the button, and a bad block shows its text", async () => {
   const plugin = new (ExodiaCompanion as any)(), blocks = new Map<string, (s: string, el: HTMLElement, ctx: object) => void>();
-  Object.assign(plugin, { registerBasesView: () => true, addCommand: () => {}, addSettingTab: () => {}, loadData: async () => ({ updater: "/bin/docs" }),
+  Object.assign(plugin, { app: emptyApp(), registerBasesView: () => true, addCommand: () => {}, addSettingTab: () => {}, loadData: async () => ({ updater: "/bin/docs" }),
     registerMarkdownCodeBlockProcessor: (k: string, f: any) => blocks.set(k, f) });
   await plugin.onload();
   const good = box(), bad = box(), children: object[] = [];

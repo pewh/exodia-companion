@@ -111,6 +111,10 @@ repo: tea-shop
 
 The button is off until you enter the full path of that program under **Settings → Exodia Companion → Updater**. A click then runs `<program> update tea-shop --fetch` with your rights, without a shell, and shows the lines that it prints. A note can only choose the name after `update`, and only letters, digits, `.`, `_` and `-` are allowed in it. The program should refuse names that it does not know.
 
+## Summary audio
+
+The server uploads a summary's audio to the storage that the Remotely Save plugin syncs, while the note that says `audio: ready` arrives sooner through your note sync. When such a note arrives and the file is not on the device, this plugin runs Remotely Save's sync, so the audio follows in seconds. Without Remotely Save it does nothing. Such a sync shows Remotely Save's own messages, as a sync that you start yourself does.
+
 ## Install
 
 1. Install **BRAT** from Obsidian's community plugins and enable it.

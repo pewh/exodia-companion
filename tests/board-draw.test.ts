@@ -4,6 +4,7 @@ import { pageOf } from "../src/blocks/board/page";
 import { drawBlock } from "../src/blocks/draw";
 import ExodiaCompanion from "../src/main";
 import { badges, big, change, guest, keepers, lent, order, outage, payday, post, prices, shelves } from "./tea";
+import { emptyApp } from "./helpers";
 
 let page = 0;
 beforeEach(() => { document.body.replaceChildren(); page++; });
@@ -179,7 +180,7 @@ test("a broken board shows its text and the reason", () => {
 test("Obsidian: the note's path is used, and the board is forgotten with its part of the note", () => {
   const blocks = new Map<string, (s: string, el: HTMLElement, ctx: object) => void>(), children: { unload(): void }[] = [];
   const plugin = Object.assign(Object.create(ExodiaCompanion.prototype) as ExodiaCompanion, {
-    settings: { updater: "" }, loadData: async () => ({}), registerBasesView: () => true, addCommand() {}, addSettingTab() {},
+    settings: { updater: "" }, app: emptyApp(), register() {}, loadData: async () => ({}), registerBasesView: () => true, addCommand() {}, addSettingTab() {},
     registerMarkdownCodeBlockProcessor: (kind: string, fn: never) => blocks.set(kind, fn),
   });
   return plugin.onload().then(() => {

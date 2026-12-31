@@ -1,5 +1,6 @@
 import { MarkdownRenderChild, Notice, parseYaml, Platform, Plugin, TFile } from "obsidian";
 import { broken, drawBlock, KINDS } from "./blocks/draw";
+import { watchAudio } from "./fetch-audio";
 import { type ExecFile, runProgram } from "./program";
 import { type Settings, SettingsTab } from "./settings";
 import { drawUpdate, readRepo, Updates } from "./update";
@@ -41,5 +42,6 @@ export default class ExodiaCompanion extends Plugin {
       else new Notice(`Add "${QUEUE_FILE}" to the top of your vault first.`);
     } });
     this.addSettingTab(new SettingsTab(this.app, this, this.settings));
+    watchAudio(this);
   }
 }

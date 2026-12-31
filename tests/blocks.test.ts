@@ -7,6 +7,7 @@ import { drawBlock, drawPage } from "../src/blocks/draw";
 import { drawMap } from "../src/blocks/map";
 import { drawSteps } from "../src/blocks/steps";
 import ExodiaCompanion from "../src/main";
+import { emptyApp } from "./helpers";
 
 const tea = { title: "Order tea", steps: [
   { name: "Counter", text: "Takes the order.", file: "src/counter.ts" },
@@ -126,6 +127,7 @@ describe("a block in a note", () => {
     const plugin = new (ExodiaCompanion as any)(), blocks = new Map<string, (s: string, el: HTMLElement, ctx: object) => void>();
     plugin.registerBasesView = () => true;
     plugin.addCommand = () => {};
+    plugin.app = emptyApp();
     plugin.registerMarkdownCodeBlockProcessor = (name: string, draw: any) => blocks.set(name, draw);
     await plugin.onload();
     const el = box();
